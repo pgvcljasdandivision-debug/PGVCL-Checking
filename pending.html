@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pending actual assessment</title>
+<meta name="claude:search" content="Month wise report of pending actual assessment by sub division, with a Revenue section and a Technical section. Staff open a sub division by its code, tick meter replacement to send an entry to the technical section, fill in lab dates and submit it back to revenue. Lists are pasted from the Vigi software page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1714);--ink:light-dark(#10211d,#e9f2ee);--mut:light-dark(#52635e,#a3b5af);--line:light-dark(#cfdad6,#29403a);--soft:light-dark(#eef4f1,#13251f);--bad:light-dark(#c23a25,#ff8a77);--acc:light-dark(#0b6b5a,#4fc7ae);--hero:#00463c;--lime:#e6f5c8;--coral:#ff6f59}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input:not([type=checkbox]){min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 14px}
+button{cursor:pointer;font-weight:500}.pri{background:var(--hero);color:#fff;border-color:#4b8277}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.scroll{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note{color:var(--mut);font-size:15px;max-width:75ch;margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:middle}th{font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hero);color:#fff;padding-block:22px 26px}header h1{font-size:clamp(30px,4.2vw,46px);margin:10px 0 6px;max-width:22ch}
+header p{margin:0;color:var(--lime)}.tabs{margin-top:20px}.tabs button{background:#00352d;color:#fff;border-color:#4b8277}.tabs [aria-pressed=true]{background:var(--lime);color:#00352d}
+#info{background:var(--soft);padding-block:12px}#info:empty{display:none}
+main section{padding-block:32px}h2{font-size:clamp(24px,2.6vw,32px)}
+#rep{margin-top:16px}#rep th,#rep td{text-align:center;border:1px solid var(--line);white-space:nowrap}#rep .name{text-align:left;white-space:normal;min-width:130px;font-weight:600}
+#rep thead th{background:var(--hero);color:#fff}#rep .div td{background:var(--soft);font-weight:600}#rep .z{color:var(--mut)}
+@media(max-width:600px){.scroll table{font-size:14px}}
+</style>
+<header><div class="w"><p>Vigi software, month wise</p><h1 id="find">Pending actual assessment</h1><p id="sub">Loading saved lists…</p>
+<div class="row tabs"><button data-v="report" aria-pressed="true">Report</button><button data-ask="rev">Revenue section</button><button data-ask="tech">Technical section</button><button data-v="load">Load data</button></div></div></header>
+<div id="info" role="status"></div>
+<main class="w">
+<section id="v-report"><h2>Pending by sub division</h2><p class="note">Entries are counted in the month of the date column. Revenue and Technical show how many entries are with each section now.</p>
+<div class="scroll"><table id="rep"></table></div></section>
+
+<section id="v-list" hidden><div class="row" style="justify-content:space-between"><div><h2 id="lt"></h2><p class="note" id="ln"></p></div><div class="row"><button id="chg">Change SDN code</button><button id="cp">Copy list</button></div></div>
+<div class="row" id="flt" style="margin-top:14px"></div>
+<style>#list{margin-top:14px}#list td input[type=checkbox]{width:24px;height:24px}#list td label{display:flex;justify-content:center;min-height:44px;align-items:center}#list input[type=date]{width:150px;padding:0 8px}#list td{min-width:70px}@media(max-width:640px){#list thead{display:none}#list tr{display:block;border:1px solid var(--line);border-radius:8px;margin-bottom:12px;padding:6px 12px}#list td{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:7px 0;text-align:right;overflow-wrap:anywhere}#list td:last-child{border:0;flex-wrap:wrap}#list td::before{content:attr(data-l);color:var(--mut);font-size:14px;text-align:left;flex:none;max-width:45%}#list td:empty{display:none}#list input[type=date]{width:160px}}.st{font-weight:600}.st small{display:block;font-weight:400;color:var(--mut)}.err{color:var(--bad);font-weight:600}</style>
+<div class="scroll"><table id="list"></table></div></section>
+
+<section id="v-load" hidden><h2>Load lists from Vigi</h2>
+<p class="note">Claude and this page cannot open portal directly, because it works only inside your office network. Bring each list in like this:</p>
+<ol style="max-width:75ch"><li>Open a link below on an office computer. Set the page to show all entries.</li><li>Press Ctrl+A, then Ctrl+C, and paste in the box. Or run the Vigi scanner on an office computer and choose all the files it saves.</li><li>Check the preview, then save. After the first time, lists with the same columns update without a preview. A new list replaces the old one for that code; ticks and lab dates are kept.</li></ol>
+<div class="scroll"><table id="codes"></table></div>
+<style>#pz{border:2px dashed var(--acc);border-radius:8px;padding:16px;margin-top:20px}#pb{width:100%;height:90px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}#prev{margin-top:20px}#prev label{font-size:14px;color:var(--mut)}#prev label>*{display:block;color:var(--ink)}#pt{margin-top:12px}dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:24px;width:min(400px,92vw)}dialog::backdrop{background:#0009}dialog input{width:100%;margin:10px 0}</style>
+<div id="pz"><label for="pb"><b>Paste the copied page here</b></label><textarea id="pb"></textarea><label for="fl"><b>Or choose saved pages (.html)</b></label><br><input type="file" id="fl" accept=".html,.htm" multiple style="margin-top:8px;max-width:100%;padding-top:7px"></div>
+<div id="prev" hidden><h3 id="ph"></h3><p class="err" id="pw"></p><div class="row" style="margin-top:12px"><label>SDN code<input id="pc" inputmode="numeric"></label><label>Sub division name<input id="pn"></label><label>Date column for the month<select id="pd"></select></label><button class="pri" id="ps">Save list</button><button id="px">Cancel</button></div><p class="note" id="pk"></p><div class="scroll"><table id="pt"></table></div></div>
+</section></main>
+<dialog id="dlg"><form id="df"><h3 id="dt"></h3><label for="dc">Enter SDN code</label><input id="dc" inputmode="numeric" autocomplete="off"><p class="err" id="de"></p><p class="note" id="dh"></p><div class="row" style="margin-top:12px"><button class="pri">Show list</button><button type="button" id="dx">Cancel</button></div></form></dialog>
+
+<script>window.VIGI_WEB=1;window.VIGI_SB={url:"https://ncyegtrbfcarahxfkhhb.supabase.co",key:"sb_publishable_nSuNISPHZl5MTP1av-9KcQ_fJPmc135"}</script>
+<dialog id="xd"><h3 id="xt"></h3><p class="note" id="xn"></p><textarea id="xa" aria-label="Update code" style="width:100%;height:170px;margin-top:10px;font:14px monospace;background:var(--bg);color:var(--ink)"></textarea><p class="err" id="xe"></p><div class="row" style="margin-top:10px"><button class="pri" id="xo"></button><button id="xc">Close</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SB=window.VIGI_SB,WEB=window.VIGI_WEB,SRV=window.VIGI_SRV,DIR=window.VIGI_DIR,LOC=window.VIGI,NAMES={349:'JASDAN',348:'SARDHAR',818:'VINCHHIYA',895:'ATKOT',604:'TRAMBA SDN',645:'MODHUKA'};
+const CODES=['349','348','818','895','604','645'],URLB='http://portal/app/icsquad/pending-assessment.php?sdn=';
+const DF=[['d1','Replacement date'],['d2','Transfer to lab date'],['d3','Lab notice date'],['d4','Lab opening date'],['d5','Submit to revenue date']];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p2=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},dmy=d=>d?d.split('-').reverse().join('-'):'';
+function pdate(s){s=String(s??'').trim();let a,y,m,d;
+ if(a=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?!\d)/))[y,m,d]=[+a[1],+a[2],+a[3]];
+ else if(a=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})(?!\d)/))[d,m,y]=[+a[1],+a[2],+a[3]];
+ else if(a=s.match(/^(\d{1,2})[-\/. ]+([a-z]{3})[a-z]*[-\/., ]+(\d{4}|\d{2})(?!\d)/i))[d,m,y]=[+a[1],M.findIndex(x=>x.toLowerCase()==a[2].toLowerCase())+1,+a[3]];
+ else return'';if(y<100)y+=2000;return m>=1&&m<=12&&d>=1&&d<=31?y+'-'+p2(m)+'-'+p2(d):''}
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+
+/* sample: counts as in the user's sheet; consumers are made up */
+function sample(){const L=new Map,T=[['348','SARDHAR',[0,18]],['604','TRAMBA SDN',[1,0]],['349','JASDAN',[0,1]],['895','ATKOT',[0,3]],['645','MODHUKA',[0,11]]];let n=0;
+ for(const[code,name,[o,d]]of T){const rows=[];for(let i=0;i<o+d;i++){n++;rows.push([String(i+1),'S'+(40000+n*37),'Sample consumer '+n,p2(1+n*7%24)+'-'+(i<o?'10':'12')+'-2026',['AG','JGY','Urban'][n%3],String(4000+n*650)])}
+  L.set(code,{code,name,cols:['Sr No','Consumer No','Name','Checking Date','Feeder Category','Provisional Amount'],dc:3,rows,at:''})}return L}
+let L=new Map,W=new Map,db=null,isS=false,ready=false,st={v:'report',sec:'rev',sdn:'',f:'mine'},P=null,queue=[];
+const skip=/^(sr|s\.?\s*no|sl|serial|#|no\.?$|action)|days|pending since|ageing/i,idc=/consumer|cons\.?\s*n|sheet|check.*(no|date)|(^|\W)id(\W|$)|notice\s*no|case\s*no|date.*check/i;
+const keyCols=l=>{const a=l.cols.map((c,i)=>i).filter(i=>idc.test(l.cols[i])&&!skip.test(l.cols[i])&&!/name|address|category|type/i.test(l.cols[i]));return a.length?a:l.cols.map((c,i)=>i).filter(i=>!skip.test(l.cols[i]))};
+function entries(l){if(l._e)return l._e;const k=keyCols(l),n={};return l._e=l.rows.map(r=>{let h=hash(k.map(i=>r[i]).join('|'));n[h]=(n[h]||0)+1;if(n[h]>1)h+='-'+n[h];return{id:l.code+'_'+h,r,m:pdate(r[l.dc]).slice(0,7)}})}
+const w=id=>W.get(id)||{},isTech=id=>!!w(id).rep&&!w(id).back;
+const lists=()=>[...L.values()].sort((a,b)=>{const i=c=>CODES.includes(c)?CODES.indexOf(c):99;return i(a.code)-i(b.code)||a.code.localeCompare(b.code)});
+const nm=l=>l.name||NAMES[l.code]||'SDN '+l.code;
+
+function info(t,btn){$('info').innerHTML='';if(!t)return;const d=document.createElement('div');d.className='w row';d.append(t);if(btn){const b=document.createElement('button');b.textContent=btn[0];b.onclick=btn[1];d.append(b)}$('info').append(d)}
+function report(){const ls=lists(),all=ls.flatMap(l=>entries(l)),ms=all.map(e=>e.m).filter(Boolean).sort();let cols=[];
+ let e=ms.at(-1)||today().slice(0,7);const cur=today().slice(0,7);if(cur>e)e=cur;let[y,m]=e.split('-').map(Number),s=ms[0]||e;for(let i=0;i<24;i++){const k=y+'-'+p2(m);cols.unshift(k);if(k<=s&&i>=3)break;if(!--m){m=12;y--}}
+ const old=all.some(x=>x.m&&x.m<cols[0]),nod=all.some(x=>!x.m);
+ const line=(name,es,l)=>{const c=f=>es.filter(f).length,z=n=>n?n:'<span class="z">–</span>',t=c(x=>isTech(x.id)),r=es.length-t,b=(k,n)=>l?`<button data-ask="${k}" aria-label="${k=='rev'?'Revenue':'Technical'} section, ${esc(name)}, ${n} entries">${n} – open</button>`:n;
+  return`<tr class="${l?'':'div'}"><td class="name">${esc(name)}</td>${old?`<td>${z(c(x=>x.m&&x.m<cols[0]))}</td>`:''}${cols.map(k=>`<td>${z(c(x=>x.m==k))}</td>`).join('')}${nod?`<td>${z(c(x=>!x.m))}</td>`:''}<td><b>${es.length}</b></td><td>${b('rev',r)}</td><td>${b('tech',t)}</td></tr>`};
+ $('rep').innerHTML=`<thead><tr><th class="name">SDN/DN</th>${old?'<th>Earlier</th>':''}${cols.map(k=>`<th>${M[+k.slice(5)-1]}-${k.slice(0,4)}</th>`).join('')}${nod?'<th>No date</th>':''}<th>Grand total</th><th>Revenue section</th><th>Technical section</th></tr></thead><tbody>${ls.length==1?'':line('JASDAN DVN',all)}${ls.map(l=>line(nm(l),entries(l),l)).join('')}</tbody>`;
+ const top=ls.map(l=>[nm(l),entries(l).length]).sort((a,b)=>b[1]-a[1])[0];
+ $('find').textContent=!ready?'Pending actual assessment':all.length?`${all.length} assessments pending${ls.length>1?', most in '+top[0]:''}`:'No actual assessment pending';
+ const miss=LOC||WEB&&L.size==1?[]:CODES.filter(c=>!L.has(c)),tm=ls.map(l=>l.at).filter(Boolean).sort()[0];
+ $('sub').textContent=!ready?'Loading saved lists…':isS?'Sample entries. Load your lists to replace them.':`Oldest list loaded ${tm?new Date(tm).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'–'}${miss.length?'. Not loaded yet: SDN '+miss.join(', '):''}`}
+
+function status(x){if(x.rep&&!x.back)return'<span class="st">With technical</span>';if(x.back)return`<span class="st">Returned by technical<small>${DF.filter(d=>x[d[0]]).map(d=>d[1].replace(' date','')+' '+dmy(x[d[0]])).join('<br>')}</small></span>`;return'Pending'}
+function list(){const l=L.get(st.sdn);if(!l){show('report');return}const es=entries(l),tech=es.filter(e=>isTech(e.id)),rev=es.filter(e=>!isTech(e.id)),R=st.sec=='rev';
+ $('lt').textContent=(R?'Revenue section: ':'Technical section: ')+nm(l)+' ('+l.code+')';
+ $('ln').textContent=R?'Tick Meter replacement to send an entry to the technical section.':'Dates save as you enter them. Submit sends the entry back to the revenue section.';
+ const ret=rev.filter(e=>w(e.id).back);
+ $('flt').hidden=!R;$('flt').innerHTML=[['mine',`With revenue (${rev.length})`],['back',`Returned by technical (${ret.length})`],['tech',`Sent to technical (${tech.length})`]].map(f=>`<button data-f="${f[0]}" class="${st.f==f[0]?'pri':''}" aria-pressed="${st.f==f[0]}">${f[1]}</button>`).join('');
+ const show_=!R?tech:st.f=='back'?ret:st.f=='tech'?tech:rev;
+ $('list').innerHTML=`<thead><tr>${l.cols.map(c=>`<th>${esc(c)}</th>`).join('')}${R?'<th>Status</th><th>Meter replacement</th>':DF.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead><tbody>${show_.map(e=>{const x=w(e.id);return`<tr data-id="${e.id}">${l.cols.map((c,i)=>`<td data-l="${esc(c)}">${esc(e.r[i])}</td>`).join('')}${R?`<td data-l="Status">${status(x)}</td><td data-l="Meter replacement"><label><input type="checkbox" id="k-${e.id}" aria-label="Meter replacement" ${x.rep?'checked':''} ${x.back?'disabled':''}></label></td>`:DF.map(d=>`<td data-l="${d[1]}">${d[0]=='d5'?'<div class="row" style="flex-wrap:nowrap">':''}<input type="date" id="${d[0]}-${e.id}" data-d="${d[0]}" aria-label="${d[1]}" value="${esc(x[d[0]]||'')}">${d[0]=='d5'?'<button class="pri" data-sub>Submit</button></div><span class="err"></span>':''}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${l.cols.length+5}">${R?'No entries here.':'No entries. Revenue has not ticked meter replacement for this sub division.'}</td></tr>`}</tbody>`}
+function codes(){const c=[...new Set([...CODES,...(isS?[]:L.keys())])];$('codes').innerHTML='<thead><tr><th>SDN code</th><th>Link</th><th>Sub division</th><th>Entries</th><th>Last loaded</th></tr></thead><tbody>'+c.map(k=>{const l=isS?null:L.get(k);return`<tr><td>${esc(k)}</td><td><a href="${URLB}${encodeURIComponent(k)}" target="_blank" rel="noopener" style="color:var(--acc)">Open list</a></td><td>${esc(l?.name||NAMES[k]||'–')}</td><td>${l?l.rows.length:'–'}</td><td>${l?.at?new Date(l.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Not loaded'}</td></tr>`}).join('')+'</tbody>'}
+let late=false;
+function draw(){const a=document.activeElement;if(a?.type=='date'&&$('list').contains(a)){late=true;report();return}late=false;const id=a?.id;report();codes();if(st.v=='list')list();if(id&&document.activeElement!==a)$(id)?.focus()}
+$('list').addEventListener('focusout',()=>late&&setTimeout(draw));
+function show(v){st.v=v;for(const k of['report','list','load'])$('v-'+k).hidden=k!=v;for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.v==v||v=='list'&&b.dataset.ask==st.sec);if(v=='list')list()}
+
+/* saving */
+const chain=new Map;
+function save(id,patch){const old=W.get(id),x={...(old||{}),...patch,sdn:id.split('_')[0],at:new Date().toISOString()};W.set(id,x);
+ if(SRV)return post(id,patch,old,x);
+ if(DIR)return put2(id,patch,old,x);
+ if(SB)return put3(id,patch,old,x);
+ if(LOC){try{localStorage.setItem('vigi-work',JSON.stringify([...W]));return Promise.resolve(true)}catch{old?W.set(id,old):W.delete(id);info('Not saved: this browser does not allow saving. Open the report in Edge or Chrome.');return Promise.resolve(false)}}
+ if(isS)return Promise.resolve(true);
+ const p=(chain.get(id)||Promise.resolve()).then(()=>db.doc('work/'+id).set(x)).then(()=>true,e=>{if(W.get(id)===x){old?W.set(id,old):W.delete(id)}info('Not saved: '+(e.code=='invalid_argument'?'you can view but not change this page. Ask the owner for Contributor access.':'the connection failed. Try again.'));draw();return false});chain.set(id,p);return p}
+$('list').addEventListener('change',e=>{const id=e.target.closest('tr')?.dataset.id;if(!id)return;
+ if(e.target.type=='checkbox'){const on=e.target.checked;save(id,{rep:on,back:false}).then(ok=>ok&&info(on?'Sent to the technical section.':'Back with the revenue section.',['Undo',()=>{save(id,{rep:!on});info('');draw()}]));draw()}
+ else if(e.target.dataset.d&&e.target.validity.valid)save(id,{[e.target.dataset.d]:e.target.value})});
+$('list').addEventListener('click',e=>{if(!('sub' in e.target.dataset))return;const tr=e.target.closest('tr'),id=tr.dataset.id,v={};for(const i of tr.querySelectorAll('[data-d]'))v[i.dataset.d]=i.value;
+ let er='';if(!v.d1)er='Enter the replacement date.';else if(!v.d5)er='Enter the submit to revenue date.';else if(DF.some(d=>v[d[0]]>today()))er='A date is in the future.';else{const o=DF.filter(d=>v[d[0]]);for(let i=1;i<o.length;i++)if(v[o[i][0]]<v[o[i-1][0]]){er=o[i][1]+' is before '+o[i-1][1].toLowerCase()+'.';break}}
+ if(er){tr.querySelector('.err').textContent=er;return}
+ save(id,{...v,back:true}).then(ok=>ok&&info('Submitted to the revenue section.',['Undo',()=>{save(id,{back:false});info('');draw()}]));draw()});
+
+/* SDN code dialog */
+let ask='rev';
+function openAsk(k){if(WEB&&L.size==1){st.sdn=[...L.keys()][0];st.sec=k;st.f='mine';info('');show('list');return}ask=k;$('dt').textContent=k=='rev'?'Revenue section':'Technical section';$('dc').value='';$('de').textContent='';$('dh').textContent=(LOC?[...L.keys()]:CODES).map(c=>c+' '+(NAMES[c]||'')).join(', ');$('dlg').showModal();$('dc').focus()}
+$('df').onsubmit=e=>{e.preventDefault();const c=$('dc').value.trim();if(!L.has(c)){$('de').textContent=CODES.includes(c)?'The list for this code is not loaded yet. Use Load data.':'No sub division has this code.';return}$('dlg').close();st.sdn=c;st.sec=ask;st.f='mine';info('');show('list')};
+$('dx').onclick=()=>$('dlg').close();$('chg').onclick=()=>openAsk(st.sec);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ask)openAsk(b.dataset.ask);else if(b.dataset.v)show(b.dataset.v);else if(b.dataset.f){st.f=b.dataset.f;list()}});
+$('cp').onclick=async()=>{const t=[...$('list').rows].map(r=>[...r.cells].map(c=>{const i=c.querySelector('input');return i?i.type=='checkbox'?i.checked?'Yes':'':dmy(i.value):c.innerText.replace(/\s+/g,' ')}).join('\t')).join('\n');try{await navigator.clipboard.writeText(t);$('cp').textContent='Copied'}catch{$('cp').textContent='Copy blocked'}setTimeout(()=>$('cp').textContent='Copy list',1500)};
+
+/* reading a pasted or saved page */
+function gridOf(t){const g=[];[...t.rows].forEach((r,i)=>{g[i]??=[];let j=0;for(const c of r.cells){while(g[i][j]!==undefined)j++;const x=(c.textContent||'').replace(/\s+/g,' ').trim();for(let a=0;a<Math.min(c.rowSpan||1,50);a++)for(let b=0;b<Math.min(c.colSpan||1,50);b++)((g[i+a]??=[])[j+b]=x);j+=c.colSpan||1}});return g.slice(0,t.rows.length)}
+function parse(html,text,name){let g=[],body=text||'';
+ if(html){const d=new DOMParser().parseFromString(html,'text/html');d.querySelectorAll('script,style').forEach(x=>x.remove());body=(d.body?.textContent||'')+' '+body;const ts=[...d.querySelectorAll('table')].filter(t=>!t.querySelector('table')).map(gridOf).sort((a,b)=>b.length*(b[0]?.length||0)-a.length*(a[0]?.length||0));g=ts[0]||[];
+  if(g.length==1&&ts[1]?.length&&ts[1][0].length==g[0].length)g=[...ts[1],...g]}
+ if(!g.length&&text)g=text.split(/\r?\n/).filter(x=>x.includes('\t')).map(x=>x.split('\t').map(c=>c.trim()));
+ const n=Math.max(0,...g.map(r=>r.length)),hi=g.findIndex(r=>new Set(r.filter(Boolean)).size>=Math.max(2,n*.6));if(hi<0)return null;
+ let cols=Array.from({length:n},(_,i)=>g[hi][i]||''),rows=g.slice(hi+1).map(r=>Array.from({length:n},(_,i)=>r[i]||''));
+ rows=rows.filter(r=>r.some(Boolean)&&new Set(r).size>1&&r.join()!=cols.join()&&!/^(grand )?total/i.test(r.find(Boolean)));
+ const keep=cols.map((c,i)=>i).filter(i=>rows.some(r=>r[i])||cols[i]&&!rows.length);cols=keep.map(i=>cols[i]||'Column '+(i+1));rows=rows.map(r=>keep.map(i=>r[i]));
+ const score=cols.map((c,i)=>{const s=rows.length?rows.filter(r=>pdate(r[i])).length/rows.length:/date/i.test(c)?1:0;return s<.3?0:s+(/check/i.test(c)?1:0)}),dc=score.some(Boolean)?score.indexOf(Math.max(...score)):-1;
+ const pg=body.match(/showing\s+[\d,]+\s+to\s+([\d,]+)\s+of\s+([\d,]+)/i),tot=pg&&+pg[2].replace(/,/g,'');
+ const code=(html.slice(0,3000).match(/saved from url=[^>]*[?&](?:amp;)?sdn=(\d+)/i)||name.match(/sdn\D{0,3}(\d{2,5})/i)||[])[1]||'';
+ return{code,cols,rows,dc,warn:tot>rows.length?`This page shows ${rows.length} of ${tot} entries. Set it to show all entries and copy again.`:''}}
+function next(){P=queue.shift();$('prev').hidden=!P;if(!P)return;$('ph').textContent=`Check before saving: ${P.rows.length} entries`+(queue.length?` (${queue.length} more after this)`:'');$('pw').textContent=P.warn;$('pc').value=P.code;$('pn').value=(!isS&&L.get(P.code)?.name)||NAMES[P.code]||'';
+ $('pd').innerHTML='<option value="-1">None</option>'+P.cols.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('');$('pd').value=P.dc;$('pk').textContent='An entry is recognised again after reloading by: '+keyCols(P).map(i=>P.cols[i]).join(', ')+'.';
+ $('pt').innerHTML=`<thead><tr>${P.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${P.rows.slice(0,8).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;$('prev').scrollIntoView({block:'nearest'})}
+async function take(a){const ok=a.filter(Boolean);if(ok.length<a.length)info('No table was found in '+(a.length>1?'one of the pages.':'what you pasted. Copy the whole page with Ctrl+A and Ctrl+C.'));else info('');const left=[],done=[];for(const x of ok){const l=!isS&&db&&x.code&&L.get(x.code);if(l&&l.name&&!x.warn&&x.rows.length&&x.cols.join('|')==l.cols.join('|'))try{await put(x.code,l.name,x,l.dc);done.push(l.name+' ('+x.rows.length+')')}catch{left.push(x)}else left.push(x)}if(done.length){info('Updated: '+done.join(', '));draw()}queue.push(...left);if(!P)next()}
+async function put(code,name,x,dc){const y={code,name,cols:x.cols,rows:x.rows.map(r=>({c:r})),dc,at:new Date().toISOString()};if(new Blob([JSON.stringify(y)]).size>25e4)throw{code:'big'};await db.doc('lists/'+code).set(y);L.set(code,un(y))}
+$('pb').addEventListener('paste',e=>{e.preventDefault();take([parse(e.clipboardData.getData('text/html'),e.clipboardData.getData('text/plain'),'')])});
+$('fl').onchange=async e=>{const a=[];for(const f of e.target.files)a.push(parse(await f.text(),'',f.name));e.target.value='';take(a)};
+$('pc').oninput=()=>{const c=$('pc').value.trim(),n=(!isS&&L.get(c)?.name)||NAMES[c];if(n)$('pn').value=n};
+$('px').onclick=next;
+$('ps').onclick=async()=>{const code=$('pc').value.trim();if(!/^\d{1,8}$/.test(code)){$('pw').textContent='Enter the SDN code of this list.';return}if(!db){$('pw').textContent='Lists can be saved only when you are signed in to Claude and the page has finished loading.';return}
+ const x={code,name:$('pn').value.trim(),cols:P.cols,rows:P.rows.map(r=>({c:r})),dc:+$('pd').value,at:new Date().toISOString()};if(new Blob([JSON.stringify(x)]).size>25e4){$('pw').textContent='This list is too large to save in one piece.';return}
+ $('ps').disabled=true;try{await db.doc('lists/'+code).set(x);if(isS){isS=false;L=new Map;W=new Map}L.set(code,un(x));info(`Saved ${x.rows.length} entries for ${x.name||'SDN '+code}.`);next();draw()}catch(e){$('pw').textContent=e.code=='invalid_argument'?'Not saved: you need Contributor access to this page.':'Not saved: the connection failed. Try again.'}$('ps').disabled=false};
+const un=x=>({...x,rows:(x.rows||[]).map(r=>r.c)});
+
+/* start */
+function toSample(t){isS=true;ready=true;L=sample();W=new Map;if(t)info(t);draw()}
+/* cloud (Supabase): only entry ids, ticks and dates. Lists never leave this computer */
+let tok='',tokEnd=0,last={},far=new Set,live=false,cdown=0,office='';
+const keep=()=>{try{localStorage.setItem('vigi-work',JSON.stringify([...W]))}catch{}},rt=v=>{try{if(v===undefined)return localStorage.getItem('vigi-cloud');v?localStorage.setItem('vigi-cloud',v):localStorage.removeItem('vigi-cloud')}catch{return null}};
+class Out extends Error{}
+async function auth(kind,body){const q=await fetch(SB.url+'/auth/v1/token?grant_type='+kind,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await q.json().catch(()=>({}));if(!q.ok){const m=[j.error_code,j.msg,j.message,j.error_description].filter(Boolean).join(' ');if(q.status==400||q.status==401||q.status==403)throw new Out(m);throw Error(m||'cloud '+q.status)}
+ tok=j.access_token;tokEnd=Date.now()+(j.expires_in-300)*1e3;rt(j.refresh_token)}
+const signIn=(email,password)=>auth('password',{email,password});
+async function token(){if(tok&&Date.now()<tokEnd)return tok;const k=rt();if(!k)throw new Out;await auth('refresh_token',{refresh_token:k});return tok}
+async function cloud(path,q,o={}){const u=new URL(SB.url+'/rest/v1/'+path);for(const k in q)u.searchParams.set(k,q[k]);const s=await fetch(u,{cache:'no-store',...o,headers:{apikey:SB.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json',...o.headers}});if(s.status==401){tok='';throw Error('cloud 401')}if(s.status==403)throw Error('denied');if(!s.ok)throw Error('cloud '+s.status);return s.json()}
+async function pull(){if(WEB)await webLists();if(!office){office=await cloud('rpc/my_office',{},{method:'POST',body:'{}'})||'';if(!office||!WEB&&office!='all'&&[...L.keys()].some(c=>c!=office)){office='';throw Error('denied')}}
+ let ch=false;for(const c of L.keys())for(let off=0;;off+=1000){const d=await cloud('work',{select:'id,rep,back,d1,d2,d3,d4,d5,t',sdn:'eq.'+c,t:'gte.'+(off?last['_'+c]:last['_'+c]=Math.max(0,(last[c]||0)-20000)),order:'t.asc,id.asc',limit:1000,offset:off});
+  for(const v of d){const id=v.id;if(!/^\d{3}_[a-z0-9-]{1,30}$/.test(id)||!id.startsWith(c+'_'))continue;far.add(id);if(v.t>(last[c]||0))last[c]=v.t;const x=clean(v),o=W.get(id);if(busy||o&&JSON.stringify(clean(o))==JSON.stringify(x))continue;W.set(id,{...x,sdn:c,at:new Date(v.t).toISOString()});ch=true}
+  if(d.length<1000)break}
+ return ch}
+const fields=x=>{const y={};for(const k of['rep','back',...DF.map(d=>d[0])])if(k in x)y[k]=x[k];return y};
+async function send3(id,x,isNew,mode='merge'){const d=isNew?await cloud('work',{on_conflict:'id',select:'id'},{method:'POST',headers:{Prefer:`resolution=${mode}-duplicates,return=representation`},body:JSON.stringify({id,sdn:id.split('_')[0],...fields(x)})}):await cloud('work',{id:'eq.'+id,select:'id'},{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(fields(x))});if(!d.length&&mode=='merge')throw Error('denied')}
+function put3(id,patch,old,x){if(!live){old?W.set(id,old):W.delete(id);info('Not saved: sign in to the cloud first, or wait until it says Connected.');setTimeout(draw);return Promise.resolve(false)}busy++;
+ const p=(chain.get(id)||Promise.resolve()).then(()=>far.has(id)?send3(id,patch):send3(id,{...clean(old),...patch},true)).then(()=>{far.add(id);keep();return true},()=>{if(W.get(id)===x)old?W.set(id,old):W.delete(id);last={};info('Not saved: the cloud did not accept it. Check the internet and try again.');draw();return false}).finally(()=>busy--);chain.set(id,p);return p}
+let gen=0;
+async function sync(g,first){if(g!=gen)return;try{const ch=await pull();if(first){const I=ids();for(const[id,x]of[...W])if(I.has(id)&&!far.has(id)){await send3(id,clean(x),true,'ignore');far.add(id)}live=true;info('Connected to the cloud.')}if(cdown>1)info('Connected to the cloud again.');cdown=0;if(ch||first){keep();draw()}first=false}
+ catch(e){if(e instanceof Out){signOut('Sign in to the cloud again.');return}if(++cdown==(e.message=='denied'?1:2)){info(e.message=='denied'?'This login is not for the SDN list on this computer. Sign out and use the login of this office, or ask the division office.':'The cloud cannot be reached. Changes cannot be saved now.');if(first)live=false}}
+ if(g==gen)setTimeout(()=>sync(g,first),document.hidden?60000:12000)}
+function signOut(m){if(WEB)webClear();gen++;live=false;tok='';rt('');$('cb').textContent='Open with SDN code';info(m)}
+function start3(){$('cb').textContent='Sign out';last={};far=new Set;cdown=0;office='';sync(++gen,true)}
+function cloudUi(){const b=document.createElement('button');b.id='cb';b.textContent='Open with SDN code';document.querySelector('.tabs').append(b);
+ const d=document.createElement('dialog');d.innerHTML='<form><h3>Open the list</h3><p class="note">Needed only once on this phone or computer.</p><label for="cm">SDN code</label><input id="cm" type="text" inputmode="numeric" required autocomplete="username"><label for="cw">PIN</label><input id="cw" type="password" inputmode="numeric" required autocomplete="current-password"><p class="err" id="ce"></p><div class="row" style="margin-top:12px"><button class="pri" id="cs">Open</button><button type="button" id="cx">Cancel</button></div></form>';document.body.append(d);
+ b.onclick=()=>{if(rt())return signOut('Signed out of the cloud on this computer.');$('ce').textContent='';d.showModal()};$('cx').onclick=()=>d.close();
+ d.firstChild.onsubmit=async e=>{e.preventDefault();$('cs').disabled=true;try{const u=$('cm').value.trim();await signIn(/^\d+$/.test(u)?(u=='000'?'division':'sdn'+u)+'@jasdan.invalid':u,$('cw').value);$('cw').value='';d.close();start3()}catch(x){$('ce').textContent=x instanceof Out?(/api.?key/i.test(x.message)?'The API key in cloud.txt is wrong.':'Wrong SDN code or PIN.'):'The cloud cannot be reached from this computer, or there were too many tries.'}$('cs').disabled=false};
+ if(rt())start3();else if(WEB)d.showModal();else info('Sign in to the cloud to share ticks and dates with the other offices.')}
+/* web page for phones: the page holds no data; lists come from the cloud after sign in and are not kept on the phone */
+let lat={},lchk=0;
+async function webLists(){if(ready&&Date.now()-lchk<60000)return;const a=await cloud('lists',{select:'sdn,at',order:'sdn'}),n=a.filter(x=>/^\d{3}$/.test(x.sdn)&&lat[x.sdn]!==x.at);let bad=[];
+ for(const x of n){const d=await cloud('lists',{select:'sdn,at,html',sdn:'eq.'+x.sdn});if(d[0]){bad.push(...readLists([{code:x.sdn,at:new Date(d[0].at).toISOString(),raw:String(d[0].html)}]));lat[x.sdn]=d[0].at}}
+ lchk=Date.now();const f=!ready;ready=true;webTabs(true);if(bad.length)info(bad.join(' | '));if(n.length||f)draw()}
+const webTabs=on=>{for(const b of document.querySelectorAll('.tabs button'))if(b.id!='cb')b.hidden=!on||b.dataset.v=='load';if(on)$('v-'+st.v).hidden=false;else for(const k of['report','list','load'])$('v-'+k).hidden=true};
+function webClear(){L=new Map;W=new Map;lat={};lchk=0;ready=false;try{localStorage.removeItem('vigi-work')}catch{}$('rep').innerHTML=$('list').innerHTML='';st.v='report';webTabs(false);$('find').textContent='Pending actual assessment';$('sub').textContent='Enter the SDN code and PIN to see the list.'}
+function web(){try{W=new Map(JSON.parse(localStorage.getItem('vigi-work')||'[]'))}catch{}cloudUi();if(!rt())webClear();else webTabs(false)}
+/* two computers without a shared place: a short code carries ticks and dates, no names or numbers */
+const d6=d=>d?d.slice(2).replace(/-/g,''):'-',un6=s=>{const d=s=='-'?'':'20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4);return d&&pdate(d)!=d?null:d};
+const ids=()=>new Set([...L.values()].flatMap(l=>entries(l).map(e=>e.id)));
+function makeCode(){const I=ids(),a=[...W].filter(([id,x])=>I.has(id)&&x.at).map(([id,x])=>[id,(x.rep?1:0)+''+(x.back?1:0),...DF.map(d=>d6(x[d[0]])),Date.parse(x.at).toString(36)].join(':'));return{n:a.length,s:'VIGI-START '+a.length+'\n'+a.join('\n')+'\nVIGI-END'}}
+function readCode(s){const B=[...s.matchAll(/VIGI-START (\d+)((?:(?!VIGI-START)[\s\S])*?)VIGI-END/g)];if(!B.length||B.length!=(s.match(/VIGI-START/g)||[]).length)return'This is not a complete update code. Copy everything from VIGI-START to VIGI-END.';
+ const a=[];for(const m of B){
+ const c=[...m[2].matchAll(/(\d{1,8}_[a-z0-9]{1,20}(?:-\d{1,4})?):([01])([01]):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):([a-z0-9]{7,9})(?![a-z0-9])/g)];if(c.length!=+m[1])return'The code is damaged or incomplete. Ask for it again.';a.push(...c)}
+ const I=ids(),N=[];let miss=0,same=0;for(const q of a){const ts=parseInt(q[9],36),ds=q.slice(4,9).map(un6);if(ds.includes(null)||ts>Date.now()+864e5)return'The code has a wrong date in it. Check the date and time of both computers.';if(!I.has(q[1])){miss++;continue}const o=N.findLast(n=>n[0]==q[1])?.[1]||W.get(q[1]);if(o?.at&&Date.parse(o.at)>=ts){same++;continue}const x={sdn:q[1].split('_')[0],rep:q[2]=='1',back:q[3]=='1',at:new Date(ts).toISOString()};DF.forEach((d,i)=>x[d[0]]=ds[i]);N.push([q[1],x])}
+ const old=new Map(W);for(const[k,x]of N)W.set(k,x);try{localStorage.setItem('vigi-work',JSON.stringify([...W]))}catch{W=old;return'Not saved: this browser does not allow saving.'}
+ return{msg:`${N.length} entries updated`+(same?`, ${same} already up to date`:'')+(miss?`, ${miss} not in the list on this computer (finished, or the scan here is older)`:'')+'.'}}
+function exchange(){const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;document.querySelector('.tabs').append(b)};let send;
+ const open=s=>{send=s;const c=s&&makeCode();$('xt').textContent=s?'Send update':'Receive update';$('xn').textContent=s?`${c.n} entries. Send this code to the other section or to the division office by office mail. It has ticks and dates only, no names or consumer numbers.`:'Paste the code here. Codes from several offices can be pasted together.';$('xa').value=s?c.s:'';$('xa').readOnly=s;$('xe').textContent='';$('xo').textContent=s?'Copy code':'Update this list';$('xo').disabled=s&&!c.n;$('xd').showModal()};
+ add('Send update',()=>open(true));add('Receive update',()=>open(false));$('xc').onclick=()=>$('xd').close();
+ $('xo').onclick=async()=>{if(send){$('xa').select();try{await navigator.clipboard.writeText($('xa').value);$('xe').textContent='Copied.'}catch{$('xe').textContent='Press Ctrl+C to copy.'}}else{const q=readCode($('xa').value);if(q.msg){$('xd').close();info(q.msg);draw()}else $('xe').textContent=q}}}
+function local(){SB?0:exchange();const bad=readLists(LOC);
+ try{W=new Map(JSON.parse(localStorage.getItem('vigi-work')||'[]'))}catch{}ready=true;document.querySelector('[data-v=load]').hidden=true;if(bad.length)info(bad.join(' | '));draw();if(SB)cloudUi()}
+function readLists(A){const bad=[];for(const v of A){const h=v.raw??new TextDecoder().decode(Uint8Array.from(atob(v.html),c=>c.charCodeAt(0))),x=parse(h,'','');if(!x){bad.push('SDN '+v.code+': no table found');continue}if(x.warn)bad.push('SDN '+v.code+': '+x.warn);L.set(v.code,{code:v.code,name:'',cols:x.cols,rows:x.rows,dc:x.dc,at:v.at})}return bad}
+/* shared folder: one small file for each entry in "work" */
+let root=null,wdir=null,seenL='',cache=new Map,errs=0;
+const clean=o=>{const x={rep:o?.rep===true,back:o?.back===true};for(const[k]of DF)x[k]=/^\d{4}-\d\d-\d\d$/.test(o?.[k])?o[k]:'';return x};
+const idb=f=>new Promise((ok,no)=>{const q=indexedDB.open('vigi-folder',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);q.onsuccess=()=>{const g=f(q.result.transaction('h','readwrite').objectStore('h'));g.onsuccess=()=>ok(g.result);g.onerror=()=>no(g.error)}});
+async function readWork(){let ch=false;const now=new Set;for await(const[n,h]of wdir.entries()){const m=n.match(/^(\d{1,8}_[a-z0-9-]{1,30})\.json$/);if(!m||h.kind!='file')continue;now.add(m[1]);try{const f=await h.getFile(),c=cache.get(m[1]);if(c&&c.t==f.lastModified&&c.s==f.size)continue;const x=clean(JSON.parse(await f.text()));cache.set(m[1],{t:f.lastModified,s:f.size,x});ch=true}catch{}}
+ return ch}
+async function readFolder(){const A=[];let sig='';const ld=await root.getDirectoryHandle('lists');for await(const[n,h]of ld.entries()){const m=n.match(/^sdn-(\d{1,8})\.html$/);if(m){const f=await h.getFile();sig+=m[1]+':'+f.lastModified+':'+f.size+' ';A.push([m[1],f])}}
+ let note='';try{const f=await(await root.getFileHandle('scan-status.txt')).getFile();note=(await f.text()).trim();sig+=note}catch{}
+ const nw=await readWork();if(sig!=seenL){const v=[];for(const[code,f]of A)v.push({code,at:new Date(f.lastModified).toISOString(),raw:await f.text()});L=new Map;const bad=readLists(v);if(note)bad.unshift(note);seenL=sig;ready=true;info(bad.join(' | '))}else if(!nw)return;
+ if(!busy)W=new Map([...cache].map(([k,c])=>[k,c.x]));draw()}
+async function watch(){try{await readFolder();if(errs>2)info('');errs=0}catch{if(++errs==3)info('The shared folder cannot be read now. Check the network. Changes cannot be saved until it is back.')}setTimeout(watch,5000)}
+function put2(id,patch,old,x){busy++;const p=(chain.get(id)||Promise.resolve()).then(async()=>{const h=await wdir.getFileHandle(id+'.json',{create:true}),s=await(await h.getFile()).text();const y={...clean(s?JSON.parse(s):{}),...patch,at:new Date().toISOString()},o=await h.createWritable();await o.write(JSON.stringify(y));await o.close();cache.set(id,{t:0,s:0,x:clean(y)});W.set(id,clean(y));return true}).catch(()=>{if(W.get(id)===x)old?W.set(id,old):W.delete(id);info('Not saved: the shared folder could not be written. Try again.');draw();return false}).finally(()=>busy--);chain.set(id,p);return p}
+async function connect(h){if(await h.requestPermission({mode:'readwrite'})!='granted')throw Error('Permission was not given.');try{await h.getDirectoryHandle('lists')}catch{throw Error('That folder has no "lists" folder in it. Choose the shared folder that holds this report.')}
+ root=h;wdir=await h.getDirectoryHandle('work',{create:true});try{await idb(s=>s.put(h,'dir'))}catch{}for(const b of document.querySelectorAll('.con'))b.remove();for(const b of document.querySelectorAll('.tabs button'))b.hidden=b.dataset.v=='load';info('');watch()}
+async function folder(){for(const b of document.querySelectorAll('.tabs button'))b.hidden=true;$('v-report').hidden=false;
+ if(!window.showDirectoryPicker){$('sub').textContent='This browser cannot open the shared folder. Open this file in Microsoft Edge or Google Chrome. If it still does not work, the office settings do not allow it.';return}
+ $('sub').textContent='Press the button and allow this page to use the shared folder.';let last=null;try{last=await idb(s=>s.get('dir'))}catch{}
+ const add=(t,f)=>{const b=document.createElement('button');b.className='con';b.textContent=t;b.onclick=async()=>{try{await connect(await f())}catch(e){if(e.name!='AbortError')info(e.message)}};document.querySelector('.tabs').append(b)};
+ if(last)add('Open '+last.name,async()=>last);add(last?'Choose another folder':'Choose shared folder',()=>window.showDirectoryPicker({id:'vigi',mode:'readwrite'}))}
+/* office server: shared ticks and dates */
+let rev='',lrev='',busy=0,down=false;
+async function api(u,body){const q=await fetch(u,body===undefined?{cache:'no-store'}:{method:'POST',headers:{'X-Vigi':'1','Content-Type':'application/x-www-form-urlencoded'},body});if(q.status==401){location.reload();throw Error('login')}if(!q.ok)throw Error(await q.text());return q.json()}
+function post(id,patch,old,x){busy++;const b=new URLSearchParams({id});for(const k in patch)b.set(k,patch[k]===true?'1':patch[k]===false?'0':patch[k]);
+ const p=(chain.get(id)||Promise.resolve()).then(()=>api('/work',b.toString())).then(()=>true,()=>{if(W.get(id)===x)old?W.set(id,old):W.delete(id);info('Not saved: the office server did not answer. Try again.');draw();return false}).finally(()=>busy--);chain.set(id,p);return p}
+async function loadAll(){const d=await api('/data');L=new Map;const bad=readLists(d.lists);if(d.note)bad.unshift(d.note);W=new Map(Object.entries(d.work));rev=d.rev;lrev=d.lrev;ready=true;info(bad.join(' | '));draw()}
+async function poll(){try{if(!lrev)await loadAll();else{const d=await api('/changes?rev='+rev);if(down){down=false;info('')}if(d.lrev!=lrev)await loadAll();else if(d.work&&!busy){W=new Map(Object.entries(d.work));rev=d.rev;draw()}}}catch(e){if(e.message!='login'&&!down){down=true;info('The office server is not answering. Changes cannot be saved now.')}}setTimeout(poll,4000)}
+function server(){document.querySelector('[data-v=load]').hidden=true;const b=document.createElement('button');b.textContent='Scan Vigi now';b.onclick=async()=>{b.disabled=true;try{info((await api('/scan','')).msg)}catch{info('The scan could not be started.')}setTimeout(()=>b.disabled=false,20000)};document.querySelector('.tabs').append(b);poll()}
+draw();
+if(WEB)web();else if(DIR)folder();else if(SRV)server();else if(LOC)local();else(async()=>{let u;try{u=await Promise.race([window.claude?.use?.('db'),new Promise(r=>setTimeout(r,20000,null))])}catch{}
+ if(!u){toSample('Saved lists are not available here, so sample entries are shown. Sign in to Claude to see and save lists.');return}db=u;
+ const t=setTimeout(()=>{if(!ready)$('sub').textContent='Saved lists cannot be reached yet. Still trying…'},10000),er=()=>{clearTimeout(t);info('Connection to the saved lists was lost. Reopen this page before making changes.')};
+ db.collection('lists').onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;clearTimeout(t);if(s.empty){if(!isS)toSample();return}if(isS)W=new Map(WW);isS=false;ready=true;L=new Map(s.docs.map(d=>[d.id,un(d.data())]));draw()},er);
+ let WW=new Map;db.collection('work').onSnapshot(s=>{WW=new Map(s.docs.map(d=>[d.id,d.data()]));if(!isS){W=new Map(WW);draw()}},er)})();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:st.v,sec:st.sec,sdn:st.sdn,f:st.f}));hot?.ready?.(d=>{if(d?.v){Object.assign(st,d);if(st.v!='list')show(st.v);else{const i=setInterval(()=>{if(ready){clearInterval(i);show(L.has(st.sdn)?'list':'report')}},200)}}});
+}
+</script></body></html>
