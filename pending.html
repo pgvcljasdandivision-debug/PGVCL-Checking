@@ -28,7 +28,7 @@ main section{padding-block:32px}h2{font-size:clamp(24px,2.6vw,32px)}
 #rep thead th{background:var(--hero);color:#fff}#rep .div td{background:var(--soft);font-weight:600}#rep .z{color:var(--mut)}
 @media(max-width:600px){.scroll table{font-size:14px}}
 </style>
-<header><div class="w"><p>Vigi software, month wise</p><h1 id="find">Pending actual assessment</h1><p id="sub">Loading saved lists…</p>
+<header><div class="w"><p>Vigi software, month wise</p><h1 id="find">Actual Assessment Pending in Vigilance Software</h1><p id="sub">Loading saved lists…</p>
 <div class="row tabs"><button data-v="report" aria-pressed="true">Report</button><button data-ask="rev">Revenue section</button><button data-ask="tech">Technical section</button><button data-v="load">Load data</button></div></div></header>
 <div id="info" role="status"></div>
 <main class="w">
@@ -57,7 +57,7 @@ main section{padding-block:32px}h2{font-size:clamp(24px,2.6vw,32px)}
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const SB=window.VIGI_SB,WEB=window.VIGI_WEB,SRV=window.VIGI_SRV,DIR=window.VIGI_DIR,LOC=window.VIGI,NAMES={349:'JASDAN',348:'SARDHAR',818:'VINCHHIYA',895:'ATKOT',604:'TRAMBA SDN',645:'MODHUKA'};
 const CODES=['349','348','818','895','604','645'],URLB='http://portal/app/icsquad/pending-assessment.php?sdn=';
-const DF=[['d1','Replacement date'],['d2','Transfer to lab date'],['d3','Lab notice date'],['d4','Lab opening date'],['d5','Submit to revenue date']];
+const DF=[['d1','Replacement date'],['d2','Lab 1st notice'],['d3','2nd notice'],['d6','3rd notice'],['d4','Lab opening date'],['d5','Rojkam Submit to revenue date']]; /* order on the page; the keys are the database columns */
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],p2=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())},dmy=d=>d?d.split('-').reverse().join('-'):'';
 function pdate(s){s=String(s??'').trim();let a,y,m,d;
@@ -91,8 +91,7 @@ function report(){const ls=lists(),R=WEB?CODES.map(c=>L.has(c)?rowOf(L.get(c)):r
   return`<tr class="${x.code?'':'div'}"><td class="name">${esc(x.name)}</td>${old?`<td>${z(Object.keys(x.by).filter(k=>k&&k<cols[0]).reduce((a,k)=>a+x.by[k],0))}</td>`:''}${cols.map(k=>`<td>${z(x.by[k])}</td>`).join('')}${nod?`<td>${z(x.by[''])}</td>`:''}<td><b>${x.n==null?'–':x.n}</b></td><td>${b('rev',x.rev)}</td><td>${b('tech',x.tech)}</td></tr>`};
  if(!known)S.n=null;
  $('rep').innerHTML=`<thead><tr><th class="name">SDN/DN</th>${old?'<th>Earlier</th>':''}${cols.map(k=>`<th>${M[+k.slice(5)-1]}-${k.slice(0,4)}</th>`).join('')}${nod?'<th>No date</th>':''}<th>Grand total</th><th>Revenue section</th><th>Technical section</th></tr></thead><tbody>${R.length==1?'':line(S)}${R.map(line).join('')}</tbody>`;
- const top=[...R].sort((a,b)=>(b.n||0)-(a.n||0))[0],tm=ls.map(l=>l.at).filter(Boolean).sort()[0]||WEB&&CNT?.at;
- $('find').textContent=!WEB&&!ready||!known?'Pending actual assessment':S.n?`${S.n} assessments pending${R.length>1?', most in '+top.name:''}`:'No actual assessment pending';
+ const tm=ls.map(l=>l.at).filter(Boolean).sort()[0]||WEB&&CNT?.at;
  const miss=LOC||WEB?[]:CODES.filter(c=>!L.has(c)),when=tm?new Date(tm).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'–';
  $('sub').textContent=WEB?(known?'List of '+when+'. ':'')+(live?'':'Open a section with the SDN code and PIN.'):!ready?'Loading saved lists…':isS?'Sample entries. Load your lists to replace them.':`Oldest list loaded ${when}${miss.length?'. Not loaded yet: SDN '+miss.join(', '):''}`}
 
@@ -103,7 +102,7 @@ function list(){const l=L.get(st.sdn);if(!l){show('report');return}const es=entr
  const ret=rev.filter(e=>w(e.id).back);
  $('flt').hidden=!R;$('flt').innerHTML=[['mine',`With revenue (${rev.length})`],['back',`Returned by technical (${ret.length})`],['tech',`Sent to technical (${tech.length})`]].map(f=>`<button data-f="${f[0]}" class="${st.f==f[0]?'pri':''}" aria-pressed="${st.f==f[0]}">${f[1]}</button>`).join('');
  const show_=!R?tech:st.f=='back'?ret:st.f=='tech'?tech:rev;
- $('list').innerHTML=`<thead><tr>${l.cols.map(c=>`<th>${esc(c)}</th>`).join('')}${R?'<th>Status</th><th>Meter replacement</th>':DF.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead><tbody>${show_.map(e=>{const x=w(e.id);return`<tr data-id="${e.id}">${l.cols.map((c,i)=>`<td data-l="${esc(c)}">${esc(e.r[i])}</td>`).join('')}${R?`<td data-l="Status">${status(x)}</td><td data-l="Meter replacement"><label><input type="checkbox" id="k-${e.id}" aria-label="Meter replacement" ${x.rep?'checked':''} ${x.back?'disabled':''}></label></td>`:DF.map(d=>`<td data-l="${d[1]}">${d[0]=='d5'?'<div class="row" style="flex-wrap:nowrap">':''}<input type="date" id="${d[0]}-${e.id}" data-d="${d[0]}" aria-label="${d[1]}" value="${esc(x[d[0]]||'')}">${d[0]=='d5'?'<button class="pri" data-sub>Submit</button></div><span class="err"></span>':''}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${l.cols.length+5}">${R?'No entries here.':'No entries. Revenue has not ticked meter replacement for this sub division.'}</td></tr>`}</tbody>`}
+ $('list').innerHTML=`<thead><tr>${l.cols.map(c=>`<th>${esc(c)}</th>`).join('')}${R?'<th>Status</th><th>Meter replacement</th>':DF.map(d=>`<th>${d[1]}</th>`).join('')}</tr></thead><tbody>${show_.map(e=>{const x=w(e.id);return`<tr data-id="${e.id}">${l.cols.map((c,i)=>`<td data-l="${esc(c)}">${esc(e.r[i])}</td>`).join('')}${R?`<td data-l="Status">${status(x)}</td><td data-l="Meter replacement"><label><input type="checkbox" id="k-${e.id}" aria-label="Meter replacement" ${x.rep?'checked':''} ${x.back?'disabled':''}></label></td>`:DF.map(d=>`<td data-l="${d[1]}">${d[0]=='d5'?'<div class="row" style="flex-wrap:nowrap">':''}<input type="date" id="${d[0]}-${e.id}" data-d="${d[0]}" aria-label="${d[1]}" value="${esc(x[d[0]]||'')}">${d[0]=='d5'?'<button class="pri" data-sub>Submit</button></div><span class="err"></span>':''}</td>`).join('')}</tr>`}).join('')||`<tr><td colspan="${l.cols.length+DF.length}">${R?'No entries here.':'No entries. Revenue has not ticked meter replacement for this sub division.'}</td></tr>`}</tbody>`}
 function codes(){const c=[...new Set([...CODES,...(isS?[]:L.keys())])];$('codes').innerHTML='<thead><tr><th>SDN code</th><th>Link</th><th>Sub division</th><th>Entries</th><th>Last loaded</th></tr></thead><tbody>'+c.map(k=>{const l=isS?null:L.get(k);return`<tr><td>${esc(k)}</td><td><a href="${URLB}${encodeURIComponent(k)}" target="_blank" rel="noopener" style="color:var(--acc)">Open list</a></td><td>${esc(l?.name||NAMES[k]||'–')}</td><td>${l?l.rows.length:'–'}</td><td>${l?.at?new Date(l.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'Not loaded'}</td></tr>`}).join('')+'</tbody>'}
 let late=false;
 function draw(){const a=document.activeElement;if(a?.type=='date'&&$('list').contains(a)){late=true;report();return}late=false;const id=a?.id;report();codes();if(st.v=='list')list();if(id&&document.activeElement!==a)$(id)?.focus()}
@@ -123,7 +122,7 @@ $('list').addEventListener('change',e=>{const id=e.target.closest('tr')?.dataset
  if(e.target.type=='checkbox'){const on=e.target.checked;save(id,{rep:on,back:false}).then(ok=>ok&&info(on?'Sent to the technical section.':'Back with the revenue section.',['Undo',()=>{save(id,{rep:!on});info('');draw()}]));draw()}
  else if(e.target.dataset.d&&e.target.validity.valid)save(id,{[e.target.dataset.d]:e.target.value})});
 $('list').addEventListener('click',e=>{if(!('sub' in e.target.dataset))return;const tr=e.target.closest('tr'),id=tr.dataset.id,v={};for(const i of tr.querySelectorAll('[data-d]'))v[i.dataset.d]=i.value;
- let er='';if(!v.d1)er='Enter the replacement date.';else if(!v.d5)er='Enter the submit to revenue date.';else if(DF.some(d=>v[d[0]]>today()))er='A date is in the future.';else{const o=DF.filter(d=>v[d[0]]);for(let i=1;i<o.length;i++)if(v[o[i][0]]<v[o[i-1][0]]){er=o[i][1]+' is before '+o[i-1][1].toLowerCase()+'.';break}}
+ let er='';if(!v.d1)er='Enter the replacement date.';else if(!v.d5)er='Enter the rojkam submit to revenue date.';else if(DF.some(d=>v[d[0]]>today()))er='A date is in the future.';else{const o=DF.filter(d=>v[d[0]]);for(let i=1;i<o.length;i++)if(v[o[i][0]]<v[o[i-1][0]]){er=o[i][1]+' is before '+o[i-1][1].toLowerCase()+'.';break}}
  if(er){tr.querySelector('.err').textContent=er;return}
  save(id,{...v,back:true}).then(ok=>ok&&info('Submitted to the revenue section.',['Undo',()=>{save(id,{back:false});info('');draw()}]));draw()});
 
@@ -178,7 +177,7 @@ const signIn=(email,password)=>auth('password',{email,password});
 async function token(){if(tok&&Date.now()<tokEnd)return tok;const k=rt();if(!k)throw new Out;await auth('refresh_token',{refresh_token:k});return tok}
 async function cloud(path,q,o={}){const u=new URL(SB.url+'/rest/v1/'+path);for(const k in q)u.searchParams.set(k,q[k]);const s=await fetch(u,{cache:'no-store',...o,headers:{apikey:SB.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json',...o.headers}});if(s.status==401){tok='';throw Error('cloud 401')}if(s.status==403)throw Error('denied');if(!s.ok)throw Error('cloud '+s.status);return s.json()}
 async function pull(){if(WEB)await webLists();if(!office){office=await cloud('rpc/my_office',{},{method:'POST',body:'{}'})||'';if(!office||!WEB&&office!='all'&&[...L.keys()].some(c=>c!=office)){office='';throw Error('denied')}}
- let ch=false;for(const c of L.keys())for(let off=0;;off+=1000){const d=await cloud('work',{select:'id,rep,back,d1,d2,d3,d4,d5,t',sdn:'eq.'+c,t:'gte.'+(off?last['_'+c]:last['_'+c]=Math.max(0,(last[c]||0)-20000)),order:'t.asc,id.asc',limit:1000,offset:off});
+ let ch=false;for(const c of L.keys())for(let off=0;;off+=1000){const d=await cloud('work',{select:'id,rep,back,'+DF.map(d=>d[0]).join()+',t',sdn:'eq.'+c,t:'gte.'+(off?last['_'+c]:last['_'+c]=Math.max(0,(last[c]||0)-20000)),order:'t.asc,id.asc',limit:1000,offset:off});
   for(const v of d){const id=v.id;if(!/^\d{3}_[a-z0-9-]{1,30}$/.test(id)||!id.startsWith(c+'_'))continue;far.add(id);if(v.t>(last[c]||0))last[c]=v.t;const x=clean(v),o=W.get(id);if(busy||o&&JSON.stringify(clean(o))==JSON.stringify(x))continue;W.set(id,{...x,sdn:c,at:new Date(v.t).toISOString()});ch=true}
   if(d.length<1000)break}
  return ch}
@@ -220,8 +219,8 @@ const ids=()=>new Set([...L.values()].flatMap(l=>entries(l).map(e=>e.id)));
 function makeCode(){const I=ids(),a=[...W].filter(([id,x])=>I.has(id)&&x.at).map(([id,x])=>[id,(x.rep?1:0)+''+(x.back?1:0),...DF.map(d=>d6(x[d[0]])),Date.parse(x.at).toString(36)].join(':'));return{n:a.length,s:'VIGI-START '+a.length+'\n'+a.join('\n')+'\nVIGI-END'}}
 function readCode(s){const B=[...s.matchAll(/VIGI-START (\d+)((?:(?!VIGI-START)[\s\S])*?)VIGI-END/g)];if(!B.length||B.length!=(s.match(/VIGI-START/g)||[]).length)return'This is not a complete update code. Copy everything from VIGI-START to VIGI-END.';
  const a=[];for(const m of B){
- const c=[...m[2].matchAll(/(\d{1,8}_[a-z0-9]{1,20}(?:-\d{1,4})?):([01])([01]):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):([a-z0-9]{7,9})(?![a-z0-9])/g)];if(c.length!=+m[1])return'The code is damaged or incomplete. Ask for it again.';a.push(...c)}
- const I=ids(),N=[];let miss=0,same=0;for(const q of a){const ts=parseInt(q[9],36),ds=q.slice(4,9).map(un6);if(ds.includes(null)||ts>Date.now()+864e5)return'The code has a wrong date in it. Check the date and time of both computers.';if(!I.has(q[1])){miss++;continue}const o=N.findLast(n=>n[0]==q[1])?.[1]||W.get(q[1]);if(o?.at&&Date.parse(o.at)>=ts){same++;continue}const x={sdn:q[1].split('_')[0],rep:q[2]=='1',back:q[3]=='1',at:new Date(ts).toISOString()};DF.forEach((d,i)=>x[d[0]]=ds[i]);N.push([q[1],x])}
+ const c=[...m[2].matchAll(/(\d{1,8}_[a-z0-9]{1,20}(?:-\d{1,4})?):([01])([01]):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):(\d{6}|-):([a-z0-9]{7,9})(?![a-z0-9])/g)];if(c.length!=+m[1])return'The code is damaged or incomplete. Ask for it again.';a.push(...c)}
+ const I=ids(),N=[];let miss=0,same=0;for(const q of a){const ts=parseInt(q[10],36),ds=q.slice(4,10).map(un6);if(ds.includes(null)||ts>Date.now()+864e5)return'The code has a wrong date in it. Check the date and time of both computers.';if(!I.has(q[1])){miss++;continue}const o=N.findLast(n=>n[0]==q[1])?.[1]||W.get(q[1]);if(o?.at&&Date.parse(o.at)>=ts){same++;continue}const x={sdn:q[1].split('_')[0],rep:q[2]=='1',back:q[3]=='1',at:new Date(ts).toISOString()};DF.forEach((d,i)=>x[d[0]]=ds[i]);N.push([q[1],x])}
  const old=new Map(W);for(const[k,x]of N)W.set(k,x);try{localStorage.setItem('vigi-work',JSON.stringify([...W]))}catch{W=old;return'Not saved: this browser does not allow saving.'}
  return{msg:`${N.length} entries updated`+(same?`, ${same} already up to date`:'')+(miss?`, ${miss} not in the list on this computer (finished, or the scan here is older)`:'')+'.'}}
 function exchange(){const add=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;document.querySelector('.tabs').append(b)};let send;
